@@ -1,0 +1,50 @@
+services:
+  bili-persona-bot:
+    build:
+      context: .
+      args:
+        # 设为 true 可在镜像内预装 bili-agent（用于只读采集 B 站视频；需联网拉取 PyPI）
+        INSTALL_BILI_CLI: "${INSTALL_BILI_CLI:-false}"
+        # 国内构建加速可选：如 https://pypi.tuna.tsinghua.edu.cn/simple
+        PIP_INDEX_URL: "${PIP_INDEX_URL:-}"
+    image: bili-persona-kit:local
+    container_name: bili-persona-bot
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8791"
+      DATA_DIR: "/data"
+      PERSONA: "${PERSONA:-nora}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-openai_compatible}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_MODEL: "${LLM_MODEL:-deepseek-chat}"
+      LLM_ALLOW_EMPTY_KEY: "${LLM_ALLOW_EMPTY_KEY:-false}"
+      LLM_RESPONSE_FORMAT: "${LLM_RESPONSE_FORMAT:-none}"
+      ALLOWED_MIDS: "${ALLOWED_MIDS:-}"
+      NO_PROXY: "${NO_PROXY:-localhost,127.0.0.1,host.docker.internal,api.deepseek.com,dashscope.aliyuncs.com,api.siliconflow.cn,open.bigmodel.cn,bilibili.com,.bilibili.com}"
+    ports:
+      # 安全默认：仅绑定宿主机回环地址，切勿无鉴权直接暴露 0.0.0.0 到公网！
+      - "127.0.0.1:${HOST_PORT:-8791}:8791"
+    volumes:
+      # 持久化 config.json、按角色隔离的 SQLite 队列、Diff 记忆和自定义角色 ./data/personas/<id>/
+      - ./data:/data
+    extra_hosts:
+      # 方便 Linux Docker 与桌面端统一通过 host.docker.internal 连接宿主机 Ollama / LM Studio
+      - "host.docker.internal:host-gateway"
+
+# 多角色并发示例：复制上面的 service 块，改容器名、HOST_PORT 与 PERSONA 即可：
+#   bili-persona-momo:
+#     ...
+#     container_name: bili-persona-momo
+#     environment:
+#       PERSONA: "momo"
+#     ports:
+#       - "127.0.0.1:8792:8791"
+#     volumes:
+#       - ./data:/data

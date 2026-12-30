@@ -1,0 +1,84 @@
+{
+  "dry_run": true,
+  "persona": "nora",
+  "db_path": "auto",
+  "host": "127.0.0.1",
+  "port": 8791,
+  "whitelist": {
+    "own_mid": 0,
+    "allowed_mids": [
+      1000001,
+      1000002
+    ],
+    "allowed_source_types": [
+      "own_video_reply",
+      "mention",
+      "whitelist_mid_video",
+      "scheduled_dynamic",
+      "manual_bvid_preview"
+    ]
+  },
+  "rate_limits": {
+    "comment_per_hour": 3,
+    "comment_per_day": 8,
+    "dynamic_per_day": 2,
+    "jitter_seconds_min": 8,
+    "jitter_seconds_max": 25
+  },
+  "safety": {
+    "max_chars_comment": 80,
+    "max_chars_dynamic": 220,
+    "dedup_window": 30,
+    "dedup_jaccard_threshold": 0.65,
+    "shadowban_check_delay_seconds": 90,
+    "shadowban_trip_count": 2,
+    "circuit_base_cooldown_minutes": 60,
+    "enable_diff_memory": true,
+    "diff_memory_limit": 3,
+    "banned_keywords": [
+      "加V",
+      "加微信",
+      "扫码",
+      "领福利",
+      "稳赚",
+      "荐股",
+      "私聊发你",
+      "VX",
+      "QQ群",
+      "点击链接"
+    ],
+    "ai_cliche_phrases": [
+      "总而言之",
+      "作为一名AI",
+      "作为一个AI",
+      "你提出了一个好问题",
+      "这真是令人深思",
+      "希望对你有帮助",
+      "欢迎来到我的频道",
+      "已三连"
+    ]
+  },
+  "llm": {
+    "provider": "openai_compatible",
+    "base_url_env": "LLM_BASE_URL",
+    "api_key_env": "LLM_API_KEY",
+    "model_env": "LLM_MODEL",
+    "default_model": "deepseek-chat",
+    "temperature": 0.6,
+    "allow_empty_key": false,
+    "response_format": "none",
+    "agy_binary": "agy",
+    "agy_model": "gemini-helium-high",
+    "notes": "默认面向新用户使用 openai_compatible（读取 .env / 环境变量中的 LLM_BASE_URL、LLM_API_KEY、LLM_MODEL；留空自动回退 MockLLM）；本地已登录 Antigravity CLI 的环境也可设为 agy_cli。",
+    "timeout_seconds": 60
+  },
+  "bili_cli": {
+    "binary": "bili",
+    "enable_frame_preview": true,
+    "frame_count": 6,
+    "notes": "只读采集对接 bili-agent v1.4+（均强制 NO_PROXY=* 国内直连）。启用真实写模式(dry_run=false)前请先完成养号与扫码，再按需填入已核验模板。",
+    "reply_command": [],
+    "comment_command": [],
+    "dynamic_command": []
+  }
+}

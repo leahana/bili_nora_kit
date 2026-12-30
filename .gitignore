@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+data/
+docker-compose.override.yml
+mvp/config.json
+mvp/.env
+mvp/cookies.json
+mvp/data/
+.DS_Store

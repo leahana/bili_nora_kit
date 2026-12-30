@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "template",
+  "display_name": "你的角色全称",
+  "short_name": "角色简称",
+  "tagline": "一句话角色定位（例如：喜欢拆解冷知识的小助手）",
+  "nickname_candidates": [
+    "你的角色全称",
+    "备选昵称一",
+    "备选昵称二"
+  ],
+  "bio": "本号由 AI 托管实验测试中，发言翻车请轻拍，重要私信运营者会亲看。",
+  "ai_disclosure_reply": "对呀，我是协助运营这个账号的 AI 助手，偶尔会看岔眼，有说错的地方请轻拍～",
+  "generic_reply_template": "收到啦～关于「{excerpt}」我先记下来，运营者稍后也会来看的。",
+  "dynamic_draft_prefix": "今天逛 B 站记了个小笔记：{excerpt}",
+  "soul_file": "SOUL.md",
+  "avatar_file": "avatar.jpg",
+  "avatar_download_name": "avatar_template.jpg",
+  "avatar_crop_tip": "建议上传 1:1 清晰正方图（>=512px），主体居中偏上以便适配 B 站圆形头像裁剪。",
+  "stickers_dir": "stickers",
+  "theme": {
+    "bg": "#f3f5f8",
+    "accent": "#7aa8e8",
+    "accent_soft": "#e1ecfc",
+    "ink": "#27303d"
+  },
+  "demo_candidates": []
+}
