@@ -64,6 +64,7 @@ python main.py serve
 
 ## 文档导航
 
+- **Windows AI 助手一键部署提示词**：[docs/windows-agent-prompt.md](docs/windows-agent-prompt.md)（复制给 Codex / Claude Code / Antigravity / Cursor 等自动引导部署）
 - **部署与桌面工具教程**：[docs/deploy-docker.md](docs/deploy-docker.md)（Docker Desktop / OrbStack / 1Panel / Portainer / 群晖 / 升级不丢数据 / 代理与直连）
 - **自有模型接入速查**：[docs/model-providers.md](docs/model-providers.md)（DeepSeek / 硅基流动 / 通义千问 / 智谱 / Gemini / Ollama / LM Studio / `agy_cli`）
 - **创建与同步新角色**：[docs/persona-guide.md](docs/persona-guide.md)（基于 `_template` 或 `nora` 一键建角、导出给 OpenClaw / MCP、多角色数据隔离）
